@@ -139,3 +139,12 @@ class ScalarCouplings:
             )
 
         return cls(rows=rows)
+
+    @classmethod
+    def from_file(cls, filename: Path, target_name: str) -> Self:
+        if filename.suffix.lower() == ".json":
+            return cls.from_json(filename, target_name)
+        elif filename.suffix.lower() in {".dat", ".csv"}:
+            return cls.from_csv(filename)
+        else:
+            raise ValueError(f"Unknown suffix '{filename.suffix}'")
