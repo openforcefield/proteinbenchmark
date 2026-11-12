@@ -10,6 +10,7 @@ from pymbar import timeseries
 
 from proteinbenchmark.analysis_parameters import *
 from proteinbenchmark.benchmark_targets import benchmark_targets, experimental_datasets
+from proteinbenchmark.observables import noe_distance_constraints, scalar_couplings
 from proteinbenchmark.utilities import list_of_dicts_to_csv
 
 
@@ -648,10 +649,7 @@ def measure_noe_distances(
     topology = loos.createSystem(topology_path)
 
     # Read NOE distances
-    observable_df = pandas.read_csv(
-        observable_path,
-        sep=r"\s+",
-    )
+    observable_df = noe_distance_constraints.from_file(observable_path)
 
     # Select atoms for NOEs
     noe_pairs = list()
@@ -1589,11 +1587,7 @@ def compute_scalar_couplings(
 
     # Load data for experimental observables
     # Take uncertainty from Karplus parameters, not from experiment
-    observable_df = pandas.read_csv(
-        observable_path,
-        sep=r"\s+",
-        usecols=["Observable", "Resid", "Resname", "Experiment"],
-    )
+    observable_df = scalar_couplings.from_file(observable_path)
 
     # Read time series of dihedrals
     dihedral_df = pandas.read_csv(dihedrals_path, index_col=0)
@@ -1804,28 +1798,7 @@ def compute_h_bond_scalar_couplings(
     karplus_sin_sq = karplus_constant * karplus_parameters["C"]
 
     # Load data for experimental observables
-    observable_df = pandas.read_csv(
-        observable_path,
-        sep=r"\s+",
-        skiprows=1,
-        names=[
-            "Observable",
-            "Resid N",
-            "Resname N",
-            "Resid CO",
-            "Resname CO",
-            "Experiment",
-            "Uncertainty",
-        ],
-        usecols=[
-            "Observable",
-            "Resid N",
-            "Resname N",
-            "Resid CO",
-            "Resname CO",
-            "Experiment",
-        ],
-    )
+    observable_df = scalar_couplings.from_file(observable_path)
 
     # Skip observables that don't have a good Karplus model
     indices_to_drop = list()
@@ -2227,10 +2200,7 @@ def compute_noe_effective_distances(
     """
 
     # Read experimental observables for NOE upper distances
-    observable_df = pandas.read_csv(
-        observable_path,
-        sep=r"\s+",
-    )
+    observable_df = noe_distance_constraints.from_file(observable_path)
 
     # Read time series of NOE distances
     noe_distance_df = pandas.read_csv(noe_distances_path, index_col=0)

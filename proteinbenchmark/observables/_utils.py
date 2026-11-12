@@ -1,8 +1,9 @@
 import json
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Literal, NotRequired, TypedDict, TypeVar
 
+import pandas
 from openff.units import Quantity, unit
 
 _T = TypeVar("_T")
@@ -143,20 +144,22 @@ def split_observable_path(observable_path: str | Path) -> tuple[Path, str | None
     return Path(path), target_name
 
 
-def load_peptide(filename: Path, target_name: str) -> Peptide:
-    """Load the peptide named ``target_name`` from a file in the NMR schema."""
+def load_peptide(observable_path: str | Path) -> Peptide:
+    """Load the peptide from an NMR schema file given as ``<path>:<peptide name>``."""
+    filename, target_name = split_observable_path(observable_path)
+    if target_name is None:
+        raise ValueError(f"{filename} needs a peptide name, as <path>:<peptide name>")
+
     with open(filename) as f:
         peptides: list[Peptide] = json.load(f)["peptides"]
 
     return unwrap(p for p in peptides if p["name"] == target_name)
 
 
-def require_block(block: _T | None, block_name: str, filename: Path, target_name: str) -> _T:
+def require_block(block: _T | None, block_name: str, peptide: Peptide) -> _T:
     """Return a data block, raising if the peptide does not report it."""
     if block is None:
-        raise ValueError(
-            f"peptide '{target_name}' in {filename} has no '{block_name}' data",
-        )
+        raise ValueError(f"peptide '{peptide['name']}' has no '{block_name}' data")
     return block
 
 
@@ -168,7 +171,24 @@ def residue_names(peptide: Peptide) -> dict[int, str]:
     }
 
 
-def parse_measurement(measurement: Measurement, expected_unit: str) -> Quantity:
-    """Construct a ``Quantity`` from a schema measurement in ``expected_unit``."""
+def measurement_value(measurement: Measurement, unit_name: str) -> float:
+    """Get the magnitude of a schema measurement in ``unit_name``."""
     unit_string = _SCHEMA_UNIT_ALIASES.get(measurement["unit"], measurement["unit"])
-    return Quantity(measurement["value"], unit_string).to(expected_unit)
+    return float(Quantity(measurement["value"], unit_string).m_as(unit_name))
+
+
+def dispatch_from_file(
+    observable_path: str | Path,
+    from_csv: Callable[[Path], pandas.DataFrame],
+    from_json: Callable[[str | Path], pandas.DataFrame],
+) -> pandas.DataFrame:
+    """Load a legacy whitespace-separated file with ``from_csv``, or a peptide
+    from an NMR schema JSON file given as ``<path>:<peptide name>`` with
+    ``from_json``."""
+    filename, _ = split_observable_path(observable_path)
+    if filename.suffix.lower() == ".json":
+        return from_json(observable_path)
+    elif filename.suffix.lower() in {".dat", ".csv"}:
+        return from_csv(filename)
+    else:
+        raise ValueError(f"Unknown suffix '{filename.suffix}'")
