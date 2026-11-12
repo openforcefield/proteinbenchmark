@@ -352,6 +352,230 @@ benchmark_targets = {
         "ph": 6.5,
         "ionic_strength": 0.225 * unit.molar,
     },
+    "cyclo-avggvg": {
+        "observables": {
+            "scalar_couplings": {
+                "experimental_datasets": ["cummings_biophysj_2019"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "cummings-et-al-2019.json:cyclo-(AVGGVG)",
+                ),
+            },
+            "noe_upper_distances": {
+                "experimental_datasets": ["cummings_biophysj_2019"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "cummings-et-al-2019.json:cyclo-(AVGGVG)",
+                ),
+            },
+        },
+    },
+    "cyclo-avvas": {
+        "observables": {
+            "scalar_couplings": {
+                "experimental_datasets": ["miao_jpcb_2024"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "miao-et-al-2024.json:cyclo-(AVVas)",
+                ),
+            },
+            "noe_upper_distances": {
+                "experimental_datasets": ["miao_jpcb_2024"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "miao-et-al-2024.json:cyclo-(AVVas)",
+                ),
+            },
+        },
+    },
+    "cyclo-gfdnv": {
+        "observables": {
+            "scalar_couplings": {
+                "experimental_datasets": ["slough_jpcb_2018"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "slough-et-al-2018.json:cyclo-(GFDNV)",
+                ),
+            },
+        },
+    },
+    "cyclo-gnsrv": {
+        "observables": {
+            "scalar_couplings": {
+                "experimental_datasets": ["slough_jpcb_2018"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "slough-et-al-2018.json:cyclo-(GNSRV)",
+                ),
+            },
+        },
+    },
+    "cyclo-rvraang": {
+        "observables": {
+            "scalar_couplings": {
+                "experimental_datasets": ["miao_jpcb_2024"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "miao-et-al-2024.json:cyclo-(RVRAANG)",
+                ),
+            },
+            "noe_upper_distances": {
+                "experimental_datasets": ["miao_jpcb_2024"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "miao-et-al-2024.json:cyclo-(RVRAANG)",
+                ),
+            },
+        },
+    },
+    "cyclo-tvggvg": {
+        "observables": {
+            "scalar_couplings": {
+                "experimental_datasets": ["cummings_biophysj_2019"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "cummings-et-al-2019.json:cyclo-(TVGGVG)",
+                ),
+            },
+            "noe_upper_distances": {
+                "experimental_datasets": ["cummings_biophysj_2019"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "cummings-et-al-2019.json:cyclo-(TVGGVG)",
+                ),
+            },
+        },
+    },
+    "cyclo-vgvsdfv": {
+        "observables": {
+            "scalar_couplings": {
+                "experimental_datasets": ["miao_jpcb_2024"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "miao-et-al-2024.json:cyclo-(VGVSDFV)",
+                ),
+            },
+            "noe_upper_distances": {
+                "experimental_datasets": ["miao_jpcb_2024"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "miao-et-al-2024.json:cyclo-(VGVSDFV)",
+                ),
+            },
+        },
+    },
+    "cyclo-vnfrg": {
+        "observables": {
+            "scalar_couplings": {
+                "experimental_datasets": ["miao_jpcb_2024"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "miao-et-al-2024.json:cyclo-(vNFRG)",
+                ),
+            },
+            "noe_upper_distances": {
+                "experimental_datasets": ["miao_jpcb_2024"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "miao-et-al-2024.json:cyclo-(vNFRG)",
+                ),
+            },
+        },
+    },
+    "cyclo-vrvrv": {
+        "observables": {
+            "scalar_couplings": {
+                "experimental_datasets": ["miao_jpcb_2024"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "miao-et-al-2024.json:cyclo-(vRVRV)",
+                ),
+            },
+            "noe_upper_distances": {
+                "experimental_datasets": ["miao_jpcb_2024"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "miao-et-al-2024.json:cyclo-(vRVRV)",
+                ),
+            },
+        },
+    },
+    "cyclo-vssav": {
+        "observables": {
+            "scalar_couplings": {
+                "experimental_datasets": ["miao_jpcb_2024"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "miao-et-al-2024.json:cyclo-(vSSAV)",
+                ),
+            },
+            "noe_upper_distances": {
+                "experimental_datasets": ["miao_jpcb_2024"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "miao-et-al-2024.json:cyclo-(vSSAV)",
+                ),
+            },
+        },
+    },
+    "cyclo-vvggvg": {
+        "observables": {
+            "scalar_couplings": {
+                "experimental_datasets": ["cummings_biophysj_2019"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "cummings-et-al-2019.json:cyclo-(VVGGVG)",
+                ),
+            },
+            "noe_upper_distances": {
+                "experimental_datasets": ["cummings_biophysj_2019"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "cummings-et-al-2019.json:cyclo-(VVGGVG)",
+                ),
+            },
+        },
+    },
+    "cyclo-vvgvgg": {
+        "observables": {
+            "scalar_couplings": {
+                "experimental_datasets": ["cummings_biophysj_2019"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "cummings-et-al-2019.json:cyclo-(VVGVGG)",
+                ),
+            },
+            "noe_upper_distances": {
+                "experimental_datasets": ["cummings_biophysj_2019"],
+                "observable_path": Path(
+                    observable_directory,
+                    "lin-et-al-cyclic-peptides",
+                    "cummings-et-al-2019.json:cyclo-(VVGVGG)",
+                ),
+            },
+        },
+    },
     "dhr29b": {
         "target_type": "folded",
         "initial_pdb": Path(pdb_directory, "dhr29b-2KPU-model-1.pdb"),
@@ -967,6 +1191,12 @@ experimental_datasets = {
             "Bax A. (1999). J. Am. Chem. Soc. 121, 6275-6279.",
         ],
     },
+    "cummings_biophysj_2019": {
+        "references": [
+            "Cummings AE, Miao J, Slough DP, McHugh SM, Kritzer JA, Lin Y. "
+            "(2019). Biophys. J. 116, 433-444.",
+        ],
+    },
     "graf_jacs_2007": {
         "references": [
             "Graf J, Nguyen PH, Stock G, Schwalbe H. (2007). J. Am. Chem. Soc. "
@@ -1013,6 +1243,11 @@ experimental_datasets = {
             "Dror RO, Shaw DE. (2010). Proteins 78, 1950-1958.",
         ],
     },
+    "miao_jpcb_2024": {
+        "references": [
+            "Miao J, et al. (2024). J. Phys. Chem. B. doi:10.1021/acs.jpcb.4c00157",
+        ],
+    },
     "miclet_jbnmr_2005": {
         "references": [
             "Miclet E, Boisbouvier J, Bax A. (2005). J. Biomol. NMR 31, 201-216.",
@@ -1057,6 +1292,12 @@ experimental_datasets = {
         "references": [
             "Shalongo W, Dugad L, Stellwagen E. (1994). J. Am. Chem. Soc. 116, "
             "8288-8293.",
+        ],
+    },
+    "slough_jpcb_2018": {
+        "references": [
+            "Slough DP, et al. (2018). J. Phys. Chem. B. "
+            "doi:10.1021/acs.jpcb.8b01747",
         ],
     },
     "tjandra_jacs_1995": {
