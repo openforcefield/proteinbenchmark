@@ -278,7 +278,7 @@ def solvate(
         f"{ionic_strength.m_as(unit.molar):.3f} M"
     )
 
-    if water_model in {"opc3", "tip3p", "tip3p-fb"}:
+    if water_model in {"charmm-tip3p", "opc3", "tip3p", "tip3p-fb"}:
         water_has_virtual_sites = False
         modeller_force_field = "ff14sb-tip3p"
         modeller_water_model = "tip3p"
@@ -288,8 +288,8 @@ def solvate(
         modeller_water_model = "tip4pew"
     else:
         raise ValueError(
-            "water_model must be one of\n    opc\n    opc3\n    tip3p"
-            "\n    tip3p-fb\n    tip4p-fb"
+            "water_model must be one of\ncharmm-tip3p\n    opc\n    opc3"
+            "\n    tip3p\n    tip3p-fb\n    tip4p-fb"
         )
 
     # Use Amber ff14SB as a reference for building solvent coordinates
