@@ -9,6 +9,16 @@ ff_directory = Path(package_data_directory, "force-fields")
 # List of force fields with force field XML file, water model, and water model
 # XML file
 force_fields = {
+    "charmm36m-ctip3p": {
+        "force_field_file": Path(ff_directory, "charmm36_protein_no_pcte.xml"),
+        "water_model": "charmm-tip3p",
+        "water_model_file": "charmm/waters_ions_default.xml",
+    },
+    "charmm36m-opc3": {
+        "force_field_file": Path(ff_directory, "charmm36_protein_no_pcte.xml"),
+        "water_model": "opc3",
+        "water_model_file": Path(ff_directory, "charmm-opc3.xml"),
+    },
     "espaloma-0.3.2-opc": {
         "force_field_file": Path(ff_directory, "espaloma-0.3.2.pt"),
         "water_model": "opc",
@@ -1384,7 +1394,7 @@ force_fields = {
 # Add implicit water model files
 water_model_files = {
     "tip3p": "amber/tip3p_standard.xml",
-    "opc3": Path(ff_directory, "openmm-opc3.xml"),
+    "opc3": "amber/opc3_standard.xml",
     "opc": "amber/opc_standard.xml",
     "tip3p-fb": Path(ff_directory, "openmm-tip3p-fb.xml"),
     "tip4p-fb": Path(ff_directory, "openmm-tip4p-fb.xml"),
